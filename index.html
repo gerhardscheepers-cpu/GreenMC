@@ -756,7 +756,7 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
       function localizeLabel(label, lang) {
         if (lang !== "sv") return label;
         return String(label)
-          .replace(/^Core (\d+)$/, "Centrumbräda $1")
+          .replace(/^Core (\d+)$/, "Centrumplank $1")
           .replace(/^Side R(\d+)$/, "Sidobräda H$1")
           .replace(/^Side L(\d+)$/, "Sidobräda V$1")
           .replace(/^Side (\d+)$/, "Sidobräda $1")
@@ -767,13 +767,13 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
         if (lang !== "sv" || !details || !details.length) return warnings;
         return details.map((d, idx) => {
           if (d.type === "coreTooThick") {
-            return "Centrumbrädans tjocklek " + d.thickCore + " mm får inte plats i en stock med Ø" +
-              d.dSmall + " mm, så något block kan inte sågas — minska centrumbrädans tjocklek.";
+            return "Centrumplankets tjocklek " + d.thickCore + " mm får inte plats i en stock med Ø" +
+              d.dSmall + " mm, så något block kan inte sågas — minska centrumplankets tjocklek.";
           }
           if (d.type === "cantClamped") {
-            return "Begärd blockbredd " + d.cantWidth + " mm lämnar inte plats för en centrumbräda på " +
+            return "Begärd blockbredd " + d.cantWidth + " mm lämnar inte plats för ett centrumplank på " +
               d.thickCore + " mm i en stock med Ø" + d.dSmall + " mm; begränsad till " + d.cw +
-              " mm (den bredaste blockbredd som fortfarande rymmer en centrumbräda).";
+              " mm (den bredaste blockbredd som fortfarande rymmer ett centrumplank).";
           }
           if (d.type === "dropped") {
             const sb = d.pattern === "cant" ? "sidobräda" : "bräda";
@@ -1220,15 +1220,15 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
       "btn.print": `Skriv ut / PDF`,
       "results.heading": `Resultat per bräda`,
       "results.empty": `Ange värden och tryck på Beräkna.`,
-      "pattern.cant.lblThickCore": `Centrumbrädans tjocklek (mm)`,
+      "pattern.cant.lblThickCore": `Centrumplankets tjocklek (mm)`,
       "pattern.cant.lblSideWidth": `Brädbredd (mm)`,
       "pattern.cant.h2Side": `Sidobräda`,
-      "pattern.cant.hint": `Stocken sågas till ett centrerat block (som delas upp i centrumbrädor), brädor ovanför och under blocket samt brädor på båda flankerna (sidobrädor).`,
+      "pattern.cant.hint": `Stocken sågas till ett centrerat block (som delas upp i centrumplank), brädor ovanför och under blocket samt brädor på båda flankerna (sidobrädor).`,
       "pattern.tnt.lblThickCore": `Brädtjocklek (mm)`,
       "pattern.tnt.lblSideWidth": `Brädbredd (mm)`,
       "pattern.tnt.h2Side": `Brädor och vankant`,
       "pattern.tnt.hint": `Stocken sågas rakt igenom till parallella brädor med brädtjockleken; varje bräda kantas till brädbredden. Vankantgränserna och den kortaste brädlängden gäller även här.`,
-      "noBoards.cant": `Inga brädor får plats i stocken med valda tjocklekar/sågspår/block. Minska centrumbrädans eller sidobrädans tjocklek, blockbredden eller sågspåret, tillåt mer vankant i avsnittet Sidobräda, eller använd en större stock.`,
+      "noBoards.cant": `Inga brädor får plats i stocken med valda tjocklekar/sågspår/block. Minska centrumplankets eller sidobrädans tjocklek, blockbredden eller sågspåret, tillåt mer vankant i avsnittet Sidobräda, eller använd en större stock.`,
       "noBoards.tnt": `Inga brädor får plats i stocken med vald brädtjocklek och sågspår. Minska brädtjockleken eller sågspåret, tillåt mer vankant i avsnittet Brädor och vankant, eller använd en större stock.`,
       "validation.check": `⚠ Kontrollera de markerade inmatningsfälten (markerade: {bad}). Både "." och "," fungerar som decimaltecken; toppdiameter, brädtjocklekar och stocklängd krävs.`,
       "validation.sideWidth.cant": `sideWidth (smalare än sidobrädans tjocklek)`,
@@ -1247,10 +1247,10 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
     };
 
     Object.assign(STR.sv, {
-      "note.cant": `Sågmodell: Blocket tar mitten av stocken och delas upp i centrumbrädor med centrumbrädans tjocklek. Blocket behåller bredden du anger — det sågas så högt som stocken tillåter, så antalet centrumbrädor ökar med stockdiametern i stället för att begränsas av bredden (en bredd som är så stor att inte ens en centrumbräda får plats begränsas, med en varning). Brädorna ovanför och under blocket samt brädorna på båda flankerna är sidobrädor, sågade till sidobrädans tjocklek och kantade till sidobrädans bredd (aldrig bredare än blocket). Vankant — ved som saknas i ett brädshörn eftersom brädan når utanför stocken — kapas bort: varje sidobräda kapas från toppänden mot rotänden tills båda vankantgränserna är uppfyllda. En sidobräda tas bara fram om det som återstår är minst den kortaste tillåtna brädlängden; annars kasseras den (sidobrädor kantas aldrig ned till en smalare bredd). Vankant inom gränserna räknas inte som ved: volymer, massor, fuktkvot och densitet avser all fast (vankantfri) ved.`,
+      "note.cant": `Sågmodell: Blocket tar mitten av stocken och delas upp i centrumplank med centrumplankets tjocklek. Blocket behåller bredden du anger — det sågas så högt som stocken tillåter, så antalet centrumplank ökar med stockdiametern i stället för att begränsas av bredden (en bredd som är så stor att inte ens ett centrumplank får plats begränsas, med en varning). Brädorna ovanför och under blocket samt brädorna på båda flankerna är sidobrädor, sågade till sidobrädans tjocklek och kantade till sidobrädans bredd (aldrig bredare än blocket). Vankant — ved som saknas i ett brädshörn eftersom brädan når utanför stocken — kapas bort: varje sidobräda kapas från toppänden mot rotänden tills båda vankantgränserna är uppfyllda. En sidobräda tas bara fram om det som återstår är minst den kortaste tillåtna brädlängden; annars kasseras den (sidobrädor kantas aldrig ned till en smalare bredd). Vankant inom gränserna räknas inte som ved: volymer, massor, fuktkvot och densitet avser all fast (vankantfri) ved.`,
       "note.tnt": `Sågmodell: Genomsågning sågar stocken rakt igenom till parallella brädor med brädtjockleken, från övre barksidan över märgen till nedre barksidan. Varje bräda kantas till brädbredden (aldrig bredare än kordan vid toppdiametern). Vankant — ved som saknas i ett brädshörn eftersom brädan når utanför stocken — kapas bort: varje bräda kapas från toppänden mot rotänden tills båda vankantgränserna är uppfyllda. En bräda tas bara fram om det som återstår är minst den kortaste tillåtna brädlängden; annars kasseras den (brädor kantas aldrig ned till en smalare bredd). Vankant inom gränserna räknas inte som ved: volymer, massor, fuktkvot och densitet avser all fast (vankantfri) ved.`,
       "note.shared": `Antaganden: cirkulärt tvärsnitt; linjär avsmalning, brädbredder begränsade av toppdiametern; ingen fuktkvotsgradient inom zonerna. Densitetsingångarna anger träslagets minsta och största torrdensitet (torr massa / torkad volym); inom varje stock är det radiella densitetsintervallet 0,7 × träslagets intervall och placeras slumpmässigt inom träslagets intervall för varje stock, så alla densiteter håller sig inom träslagets gränser. Kärnvedens och splintens fuktkvot varierar mellan stockar med SD = 5 % av de angivna värdena. Kärnvedsandelen samplas 1000 gånger (ett prov per simulerad stock) från en normalfördelning centrerad på (min + max)/2 med SD = (max − min)/4, begränsad till [min, max]; samplingen är seedad och därmed reproducerbar. Förväntad noggrannhet ungefär ±10–15 % på fuktkvoten — för chargplanering och logistik, inte för betalningssortering. Kalibrera träslagsvärdena mot dina egna mätningar på sågverket. Numeriska inmatningar accepterar både "." och "," som decimaltecken.`,
-      "table.naming.cant": `Brädnamn: <b>Centrumbräda 1…n</b> är brädorna som delats upp från blocket (stockens mitt, tagg C), <b>Sidobräda 1…n</b> är sidobrädorna ovanför och under blocket (tagg S) och <b>Sidobräda H1 / Sidobräda V1</b> är brädorna på flankerna (taggar H och V). ”Sågad bredd” är brädans bredd så som den sågats, så den inkluderar den vankant som brädan behåller inom vankantgränserna och kan vara bredare än blocket. Sågad volym räknar brädorna som sågade (med vankant), och ”Fast ved” räknar bort den, så en vankantad sidobräda innehåller mindre ved än dess sågade bredd × tjocklek × längd.`,
+      "table.naming.cant": `Brädnamn: <b>Centrumplank 1…n</b> är planken som delats upp från blocket (stockens mitt, tagg C), <b>Sidobräda 1…n</b> är sidobrädorna ovanför och under blocket (tagg S) och <b>Sidobräda H1 / Sidobräda V1</b> är brädorna på flankerna (taggar H och V). ”Sågad bredd” är brädans bredd så som den sågats, så den inkluderar den vankant som brädan behåller inom vankantgränserna och kan vara bredare än blocket. Sågad volym räknar brädorna som sågade (med vankant), och ”Fast ved” räknar bort den, så en vankantad sidobräda innehåller mindre ved än dess sågade bredd × tjocklek × längd.`,
       "table.naming.tnt": `Brädnamn: Genomsågning sågar inget block och inga flanker, så varje bräda är en vanlig parallell bräda numrerad <b>Bräda 1…n</b> (tagg B) från övre barksidan, över märgen, till nedre barksidan. ”Sågad bredd” är brädans bredd så som den sågats, så den inkluderar den vankant som brädan behåller inom vankantgränserna och är högst den brädbredd du angav. Sågad volym räknar brädorna som sågade (med vankant), och ”Fast ved” räknar bort den, så en vankantad bräda innehåller mindre ved än dess sågade bredd × tjocklek × längd.`,
       "table.totals1": `<p style="font-size:.9rem"><b>Fast ved</b> {solid} m³ · <b>Utbyte</b> {recovery} % av stocken som sågat virke ({solidPct} % som fast ved utan vankant)</p>`,
       "table.totals2": `<p style="font-size:.9rem;margin:8px 0 0"><b>Total sågad volym</b> {lumber} m³ · <b>Total stockvolym</b> {log} m³</p>`,
@@ -1262,7 +1262,7 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
       "cross.heading": `Tvärsnitt vid stockens halva längd`,
       "cross.caption.cant": `Vankant på sidobrädor kapas: brädan kapas mot rotänden tills vankantgränserna är uppfyllda, och tas bara fram om det som återstår är minst den kortaste tillåtna brädlängden`,
       "cross.caption.tnt": `Vankant på brädor kapas: brädan kapas mot rotänden tills vankantgränserna är uppfyllda, och tas bara fram om det som återstår är minst den kortaste tillåtna brädlängden`,
-      "cross.legend.cant": `<span style="color:#6ba8ec">■</span> sidobrädor (sågas till sidobrädans bredd; vankanten kapas, kortare än minsta brädlängd tillåts inte) · <span style="color:#6cc46c">■</span> centrumbrädor · grön ring = splint · ljusbrun = Hmax-zon · mörkbrun = alltid kärnved (Hmin)`,
+      "cross.legend.cant": `<span style="color:#6ba8ec">■</span> sidobrädor (sågas till sidobrädans bredd; vankanten kapas, kortare än minsta brädlängd tillåts inte) · <span style="color:#6cc46c">■</span> centrumplank · grön ring = splint · ljusbrun = Hmax-zon · mörkbrun = alltid kärnved (Hmin)`,
       "cross.legend.tnt": `<span style="color:#6ba8ec">■</span> brädor (sågas till brädbredden; vankanten kapas, kortare än minsta brädlängd tillåts inte) · grön ring = splint · ljusbrun = Hmax-zon · mörkbrun = alltid kärnved (Hmin)`,
       "cross.dims": `Ø{dSmall}/{dLarge} mm (Ø{mid} mm vid halva längden) · brädbredder begränsas av toppdiametern`,
       "selector.heading": `Brädor som ingår i fördelningen av fuktkvot och torrdensitet`,
@@ -1536,7 +1536,7 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
     // Short tag shared by the cross-section diagram and the MC chart.
     function shortTag(b) {
       let t = String(b.label);
-      t = t.replace(/^Centrumbräda /, "C").replace(/^Sidobräda H/, "H")
+      t = t.replace(/^Centrumplank /, "C").replace(/^Sidobräda H/, "H")
         .replace(/^Sidobräda V/, "V").replace(/^Sidobräda /, "S")
         .replace(/^Bräda /, "B");
       return t.replace(/^Core /, "C").replace(/^Side R/, "R")
