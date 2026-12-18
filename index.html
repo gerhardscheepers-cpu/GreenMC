@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8">
-  <title>Green moisture content and oven dry density estimator</title>
+  <title data-i18n="doc.title">Green moisture content and oven dry density estimator</title>
   <style>
     :root {
       --bg: #f4f6f4;
@@ -27,6 +27,15 @@
       background: var(--accent);
       color: #fff;
       padding: 14px 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-main {
+      flex: 1 1 auto;
+      min-width: 0;
     }
 
     header h1 {
@@ -38,6 +47,29 @@
       margin: 4px 0 0;
       font-size: .85rem;
       opacity: .9;
+    }
+
+    .lang-switch {
+      display: flex;
+      flex: 0 0 auto;
+      gap: 4px;
+    }
+
+    .lang-switch button {
+      margin-top: 0;
+      width: auto;
+      padding: 4px 10px;
+      font-size: .78rem;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, .16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .45);
+    }
+
+    .lang-switch button.active {
+      background: #fff;
+      color: var(--accent);
+      font-weight: 600;
     }
 
     main {
@@ -175,56 +207,62 @@
 
 <body>
   <header>
-    <h1>Green moisture content and oven dry density estimator</h1>
-    <p>Rough estimator of green moisture content and oven dry density via log dimension, sawing pattern and
-      sapwood/heartwood properties of 1000 logs.</p>
+    <div class="header-main">
+      <h1 data-i18n="header.title">Green moisture content and oven dry density estimator</h1>
+      <p data-i18n="header.subtitle">Rough estimator of green moisture content and oven dry density via log dimension, sawing pattern and
+        sapwood/heartwood properties of 1000 logs.</p>
+    </div>
+    <div class="lang-switch noprint" id="langSwitch" role="group" aria-label="Language">
+      <button type="button" id="langEn" class="active" aria-pressed="true">EN</button>
+      <button type="button" id="langSv" aria-pressed="false">SV</button>
+    </div>
   </header>
   <main>
     <section class="card noprint" id="inputs">
-      <h2>Species properties</h2>
-      <label for="species">Species (defaults editable)</label>
+      <h2 data-i18n="species.heading">Species properties</h2>
+      <label for="species" data-i18n="species.label">Species (defaults editable)</label>
       <select id="species"></select>
       <div class="row">
-        <div><label>Sapwood MC (%)</label><input type="text" inputmode="decimal" id="mcSap" step="1"></div>
-        <div><label>Heartwood MC (%)</label><input type="text" inputmode="decimal" id="mcHeart" step="1"></div>
+        <div><label data-i18n="species.mcSap">Sapwood MC (%)</label><input type="text" inputmode="decimal" id="mcSap" step="1"></div>
+        <div><label data-i18n="species.mcHeart">Heartwood MC (%)</label><input type="text" inputmode="decimal" id="mcHeart" step="1"></div>
       </div>
       <div class="row">
-        <div><label>Species minimum oven-dry density (kg/m³, OD volume)</label><input type="text" inputmode="decimal"
+        <div><label data-i18n="species.rhoMin">Species minimum oven-dry density (kg/m³, OD volume)</label><input type="text" inputmode="decimal"
             id="rhoMin" step="5"></div>
-        <div><label>Species maximum oven-dry density (kg/m³, OD volume)</label><input type="text" inputmode="decimal"
+        <div><label data-i18n="species.rhoMax">Species maximum oven-dry density (kg/m³, OD volume)</label><input type="text" inputmode="decimal"
             id="rhoMax" step="5"></div>
       </div>
-      <label>Heartwood diameter fraction — min and max (0–1)</label>
+      <label data-i18n="species.heartFrac">Heartwood diameter fraction — min and max (0–1)</label>
       <div class="row">
-        <div><label style="margin-top:0">Minimum</label><input type="text" inputmode="decimal" id="heartFracMin"
+        <div><label style="margin-top:0" data-i18n="species.min">Minimum</label><input type="text" inputmode="decimal" id="heartFracMin"
             step="0.05" min="0" max="1"></div>
-        <div><label style="margin-top:0">Maximum</label><input type="text" inputmode="decimal" id="heartFracMax"
+        <div><label style="margin-top:0" data-i18n="species.max">Maximum</label><input type="text" inputmode="decimal" id="heartFracMax"
             step="0.05" min="0" max="1"></div>
       </div>
-      <h2 style="margin-top:14px">Log</h2>
+      <h2 style="margin-top:14px" data-i18n="log.heading">Log</h2>
       <div class="row">
-        <div><label>Small-end diameter (mm)</label><input type="text" inputmode="decimal" id="dSmall" step="5"
+        <div><label data-i18n="log.dSmall">Small-end diameter (mm)</label><input type="text" inputmode="decimal" id="dSmall" step="5"
             value="220"></div>
-        <div><label>Large-end diameter (mm)</label><input type="text" inputmode="decimal" id="dLarge" step="5"
+        <div><label data-i18n="log.dLarge">Large-end diameter (mm)</label><input type="text" inputmode="decimal" id="dLarge" step="5"
             value="250"></div>
       </div>
-      <label>Log length (m)</label><input type="text" inputmode="decimal" id="length" step="0.1" value="4.2">
-      <h2 style="margin-top:14px">Sawing pattern</h2>
-      <label>Pattern</label>
+      <label data-i18n="log.length">Log length (m)</label><input type="text" inputmode="decimal" id="length" step="0.1" value="4.2">
+      <h2 style="margin-top:14px" data-i18n="pattern.heading">Sawing pattern</h2>
+      <label data-i18n="pattern.label">Pattern</label>
       <select id="pattern">
-        <option value="tnt">Through-and-through (live sawing)</option>
-        <option value="cant" selected>Cant + side boards</option>
+        <option value="tnt" data-i18n="pattern.tnt">Through-and-through (live sawing)</option>
+        <option value="cant" selected data-i18n="pattern.cant">Cant + side boards</option>
       </select>
       <p class="note" id="patternHint"></p>
       <div class="row" id="rowThick">
         <div id="fThickCore"><label id="lblThickCore">Core board thickness (mm)</label><input type="text"
             inputmode="decimal" id="thickCore" step="1" value="50"></div>
-        <div id="fThickSide"><label>Side board thickness (mm)</label><input type="text" inputmode="decimal"
+        <div id="fThickSide"><label data-i18n="saw.thickSide">Side board thickness (mm)</label><input type="text" inputmode="decimal"
             id="thickSide" step="1" value="25"></div>
       </div>
-      <label>Kerf (mm)</label><input type="text" inputmode="decimal" id="kerf" step="0.1" value="2.5">
+      <label data-i18n="saw.kerf">Kerf (mm)</label><input type="text" inputmode="decimal" id="kerf" step="0.1" value="2.5">
       <div id="fCantWidth">
-        <label>Cant width (mm — fixed width, cut as tall as the log allows; 0 = none)</label>
+        <label data-i18n="saw.cantWidth">Cant width (mm — fixed width, cut as tall as the log allows; 0 = none)</label>
         <input type="text" inputmode="decimal" id="cantWidth" step="5" value="155">
       </div>
       <h2 style="margin-top:14px" id="h2Side">Side board</h2>
@@ -232,19 +270,19 @@
         <div><label id="lblSideWidth">Board width (mm)</label><input type="text" inputmode="decimal" id="sideWidth"
             step="5" value="125">
         </div>
-        <div><label>Shortest board length (mm)</label><input type="text" inputmode="decimal" id="minBoardLen" step="50"
+        <div><label data-i18n="saw.minBoardLen">Shortest board length (mm)</label><input type="text" inputmode="decimal" id="minBoardLen" step="50"
             value="2500"></div>
       </div>
       <div class="row">
-        <div><label>Max wane in width (fraction of width)</label><input type="text" inputmode="decimal"
+        <div><label data-i18n="saw.waneWidthFrac">Max wane in width (fraction of width)</label><input type="text" inputmode="decimal"
             id="waneWidthFrac" step="0.05" value="0.33"></div>
-        <div><label>Max wane in thickness (fraction of thickness)</label><input type="text" inputmode="decimal"
+        <div><label data-i18n="saw.waneThickFrac">Max wane in thickness (fraction of thickness)</label><input type="text" inputmode="decimal"
             id="waneThickFrac" step="0.05" value="0.5"></div>
       </div>
-      <button id="calc">Calculate</button>
-      <button id="csv" class="secondary">Export CSV</button>
-      <button id="print" class="secondary">Print / PDF</button>
-      <p class="note" id="noteCant">Sawing model: the cant takes the middle of the log and is resawn into core boards of
+      <button id="calc" data-i18n="btn.calc">Calculate</button>
+      <button id="csv" class="secondary" data-i18n="btn.csv">Export CSV</button>
+      <button id="print" class="secondary" data-i18n="btn.print">Print / PDF</button>
+      <p class="note" id="noteCant" data-i18n="note.cant">Sawing model: the cant takes the middle of the log and is resawn into core boards of
         the core
         board thickness. The cant keeps the width you type — it is cut as tall as the log allows, so the number of core
         boards grows with the log diameter instead of being limited by that width (a width so wide
@@ -255,7 +293,7 @@
         met. A side board is produced only if what is left is at least the shortest allowed board length; otherwise it
         is dropped (side boards are never edged down to a narrower width). Wane inside the limits is not counted as
         wood: volumes, masses, moisture content and density all refer to solid (wane-free) wood.</p>
-      <p class="note hide" id="noteTnt">Sawing model: live (through-and-through) sawing cuts the log straight into
+      <p class="note hide" id="noteTnt" data-i18n="note.tnt">Sawing model: live (through-and-through) sawing cuts the log straight into
         parallel boards of the board thickness, from the top bark side across the pith to the bottom bark side. Every
         board is edged to the board width (never wider than the small-end chord). Wane — wood missing at a board corner
         because the board reaches past the log — is trimmed: each board is cut back from the small end towards the
@@ -263,7 +301,7 @@
         allowed board length; otherwise it is dropped (boards are never edged down to a narrower width). Wane inside
         the limits is not counted as wood: volumes, masses, moisture content and density all refer to solid
         (wane-free) wood.</p>
-      <p class="note" id="noteShared">Assumptions: circular cross-section; linear taper, board widths limited by the
+      <p class="note" id="noteShared" data-i18n="note.shared">Assumptions: circular cross-section; linear taper, board widths limited by the
         small end; no within-zone MC gradient. The density inputs give the SPECIES minimum and maximum oven-dry
         density (oven-dry mass / oven-dry volume); within each log the radial density range is 0.7 × the species
         range, placed randomly inside the species range for every log, so all densities stay within the species
@@ -274,9 +312,9 @@
         against your own mill measurements. Numeric inputs accept both "." and "," as decimal separator.</p>
     </section>
     <section class="card" id="results">
-      <h2>Per-board results</h2>
+      <h2 data-i18n="results.heading">Per-board results</h2>
       <div id="boardTable">
-        <p class="note">Enter inputs and press Calculate.</p>
+        <p class="note" data-i18n="results.empty">Enter inputs and press Calculate.</p>
       </div>
       <div id="cross"></div>
       <div id="boardSelect"></div>
@@ -477,6 +515,7 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
         const chordHalf = y => Math.sqrt(Math.max(0, R * R - y * y));
         const raw = [];
         const warnings = [], dropped = [];
+        const warningDetails = [];                 // structured form of warnings for translation
         let cw = 0;                                        // actual cant width used
         if (p.pattern === "cant" && p.cantWidth > 0) {
           // The cant keeps the requested width: a rectangle of that width
@@ -488,12 +527,17 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
           if (cwMax <= 0) {
             warnings.push("Core board thickness " + tC + " mm does not fit a Ø" + p.dSmall +
               " mm log, so no cant can be cut — reduce the core board thickness.");
+            warningDetails.push({ type: "coreTooThick", thickCore: tC, dSmall: p.dSmall });
           } else {
             cw = Math.min(p.cantWidth, cwMax);
             if (cw < p.cantWidth) {
               warnings.push("Requested cant width " + p.cantWidth + " mm leaves no room for a " +
                 tC + " mm core board in a Ø" + p.dSmall + " mm log; clamped to " +
                 Math.round(cw) + " mm (the widest cant that still holds one core board).");
+              warningDetails.push({
+                type: "cantClamped", cantWidth: p.cantWidth, thickCore: tC,
+                dSmall: p.dSmall, cw: Math.round(cw)
+              });
             }
             // 1) resaw the full-height cant block, centred on the pith, into core
             //    boards of thickness tC.  The block height is whatever fits inside
@@ -593,6 +637,7 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
           take(b, plan);
         }
         out.warnings = warnings;
+        out.warningDetails = warningDetails;
         out.cantWidth = +cw.toFixed(1);     // actual cant width sawn (0 if live sawing)
         if (dropped.length) {
           // the boards the cant pattern calls side boards are just boards when
@@ -606,6 +651,10 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
             (1000 * minLen).toFixed(0) + " mm long — " + sb + "s are not edged down to a narrower width. " +
             "Use a narrower " + (p.pattern === "cant" ? "side board " : "") +
             "width, allow more wane, or a longer / more tapered log.");
+          warningDetails.push({
+            type: "dropped", pattern: p.pattern, items: dropped.slice(),
+            minLenMm: (1000 * minLen).toFixed(0)
+          });
         }
         return out;
       }
@@ -618,7 +667,7 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
       // grows with the local radius. Radii are sorted with a prefix sum, so
       // the heartwood split is a binary search per station and run.
       const NZ = 24;
-      let PREP = { key: null, boards: null, warnings: [] };
+      let PREP = { key: null, boards: null, warnings: [], warningDetails: [] };
 
       function prepKey(p) {
         return [p.dSmall, p.dLarge, p.length, p.thickCore, p.thickSide, p.kerf, p.pattern,
@@ -694,17 +743,68 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
           }
           return { b: b, stations: stations };
         });
-        return { boards: boards, warnings: layout.warnings || [], cantWidth: layout.cantWidth || 0 };
+        return {
+          boards: boards, warnings: layout.warnings || [],
+          warningDetails: layout.warningDetails || [], cantWidth: layout.cantWidth || 0
+        };
+      }
+
+      // ---- language-aware display names and warnings ----------------------
+      // The geometry/layout labels are kept in English internally (so the
+      // engine and its tests stay language-neutral); compute() maps them to the
+      // requested display language and translates the structured warnings.
+      function localizeLabel(label, lang) {
+        if (lang !== "sv") return label;
+        return String(label)
+          .replace(/^Core (\d+)$/, "Centrumbräda $1")
+          .replace(/^Side R(\d+)$/, "Sidobräda H$1")
+          .replace(/^Side L(\d+)$/, "Sidobräda V$1")
+          .replace(/^Side (\d+)$/, "Sidobräda $1")
+          .replace(/^Board (\d+)$/, "Bräda $1");
+      }
+
+      function localizeWarnings(warnings, details, lang) {
+        if (lang !== "sv" || !details || !details.length) return warnings;
+        return details.map((d, idx) => {
+          if (d.type === "coreTooThick") {
+            return "Centrumbrädans tjocklek " + d.thickCore + " mm får inte plats i en stock med Ø" +
+              d.dSmall + " mm, så något block kan inte sågas — minska centrumbrädans tjocklek.";
+          }
+          if (d.type === "cantClamped") {
+            return "Begärd blockbredd " + d.cantWidth + " mm lämnar inte plats för en centrumbräda på " +
+              d.thickCore + " mm i en stock med Ø" + d.dSmall + " mm; begränsad till " + d.cw +
+              " mm (den bredaste blockbredd som fortfarande rymmer en centrumbräda).";
+          }
+          if (d.type === "dropped") {
+            const sb = d.pattern === "cant" ? "sidobräda" : "bräda";
+            const sbPl = d.pattern === "cant" ? "sidobrädor" : "brädor";
+            const list = d.items.map(x => x.len > 0
+              ? localizeLabel(x.label, lang) + " (" + x.w.toFixed(0) + " mm bred ger " +
+              x.len.toFixed(2) + " m)"
+              : localizeLabel(x.label, lang) + " (" + x.w.toFixed(0) +
+              " mm bred uppfyller aldrig vankantgränserna)");
+            const head = d.items.length === 1
+              ? "Bortvald 1 " + sb
+              : "Bortvalda " + d.items.length + " " + sbPl;
+            return head + ": " + list.join("; ") +
+              ". En " + sb + " tas bara fram om den del av stocken som uppfyller vankantgränserna är minst " +
+              d.minLenMm + " mm lång — " + sbPl + " kantas inte ned till en smalare bredd. Använd en smalare " +
+              (d.pattern === "cant" ? "sidobräda" : "brädbredd") +
+              ", tillåt mer vankant, eller en längre / mer avsmalnande stock.";
+          }
+          return (warnings && warnings[idx]) || "";
+        });
       }
 
       // Main computation. p = {dSmall,dLarge,length,thickCore,thickSide,kerf,
       //   pattern,cantWidth, sideWidth,waneWidthFrac,waneThickFrac,minBoardLen,
-      //   mcSap,mcHeart,rhoCore,rhoPerimeter,shrinkVol,heartFrac}
+      //   mcSap,mcHeart,rhoCore,rhoPerimeter,shrinkVol,heartFrac,lang}
       // Boards are integrated over the stations of their own length of log, so
       // the taper and any remaining (within-limit) wane are accounted for.
       function compute(p) {
         const key = prepKey(p);
         if (PREP.key !== key) { PREP = prepareBoards(p); PREP.key = key; }
+        const lang = (p.lang === "sv") ? "sv" : "en";
         // Densities are given per oven-dry volume; convert to the internal
         // basic density: rho_b = rho_od * V_od / V_green.
         const odF = 1 - (p.shrinkVol || 0) / 100;
@@ -743,7 +843,7 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
           // mean solid (wane-free) width over the board = solid area / thickness
           const wSolid = (len > 0 && thk > 0) ? (volG * 1e6) / (len * thk) : 0;
           boards.push({
-            no: idx + 1, label: b.label, isCant: !!b.isCant, orient: b.orient,
+            no: idx + 1, label: localizeLabel(b.label, lang), isCant: !!b.isCant, orient: b.orient,
             y1: +b.y1.toFixed(2), y2: +b.y2.toFixed(2),
             x1: +b.x1.toFixed(2), x2: +b.x2.toFixed(2),
             thickness: +thk.toFixed(1),
@@ -761,7 +861,7 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
 
         return {
           boards: boards,
-          warnings: PREP.warnings,
+          warnings: localizeWarnings(PREP.warnings, PREP.warningDetails, lang),
           cantWidth: PREP.cantWidth || 0
         };
       }
@@ -785,6 +885,397 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
       return v === "" ? NaN : Number(v);
     };
     let LAST = null;
+    let LANG = "en";
+
+    // ---- language selection ----------------------------------------------
+    // Supported languages: English ("en") and Swedish ("sv"). The initial
+    // language is picked from (highest priority first):
+    //   1. the page URL query string, e.g. ?lang=sv (recommended for the Wix
+    //      embed: point the Swedish page's iframe at .../GreenMC/?lang=sv),
+    //   2. the parent page address when it clearly carries /sv/ or /en/,
+    //   3. a language toggle made earlier on this tool (localStorage),
+    //   4. the browser language,
+    //   5. English.
+    // The parent page can also switch the tool live with postMessage
+    // ({type:"greendensmc:set-language", lang:"sv"} or {lang:"sv"}); the
+    // on-page EN/SV buttons switch immediately and notify the parent.
+    const STR = { en: {}, sv: {} };
+    const SPECIES_SV = {
+      "Norway spruce (Picea abies)": "Gran (Picea abies)",
+      "Scots pine (Pinus sylvestris)": "Tall (Pinus sylvestris)",
+      "English oak (Quercus robur)": "Ek (Quercus robur)"
+    };
+
+    function normalizeLang(v) {
+      if (v == null) return null;
+      const s = String(v).trim().toLowerCase();
+      if (/^sv(?:[-_]|$)/.test(s) || s === "se") return "sv";
+      if (/^en(?:[-_]|$)/.test(s)) return "en";
+      return null;
+    }
+
+    function pageLocation() {
+      try {
+        if (typeof location !== "undefined" && location) return location;
+        if (typeof window !== "undefined" && window && window.location) return window.location;
+      } catch (e) { }
+      return null;
+    }
+
+    function queryLanguage() {
+      const loc = pageLocation();
+      if (!loc) return null;
+      const m = /[?&](?:lang|language|locale)=([^&#]+)/i.exec(String(loc.search || ""));
+      if (!m) return null;
+      let v = m[1];
+      try { v = decodeURIComponent(v.replace(/\+/g, " ")); } catch (e) { }
+      return normalizeLang(v);
+    }
+
+    function referrerLanguage() {
+      const ref = (typeof document !== "undefined" && document && document.referrer)
+        ? String(document.referrer) : "";
+      if (!ref) return null;
+      // Only trust a language explicitly present in the referrer path or query.
+      // A cross-origin iframe normally receives only the origin, so an
+      // origin-only hydraterm.se referrer must not force English.
+      let path = "", search = "";
+      try {
+        if (typeof URL === "function") {
+          const u = new URL(ref);
+          path = u.pathname || "";
+          search = u.search || "";
+        }
+      } catch (e) { }
+      if (!path) {
+        const m = /^[a-z][a-z0-9+.-]*:\/\/[^\/?#]+(\/[^?#]*)?(\?[^#]*)?/i.exec(ref);
+        if (m) { path = m[1] || ""; search = m[2] || ""; }
+      }
+      const q = /[?&](?:lang|language|locale)=([^&#]+)/i.exec(search);
+      if (q) {
+        let v = q[1];
+        try { v = decodeURIComponent(v); } catch (e) { }
+        const ql = normalizeLang(v);
+        if (ql) return ql;
+      }
+      const seg = String(path).split("/").filter(Boolean)[0] || "";
+      if (/^sv(?:[-_]|$)/i.test(seg)) return "sv";
+      if (/^en(?:[-_]|$)/i.test(seg)) return "en";
+      return null;
+    }
+
+    function storedLanguage() {
+      try {
+        if (typeof localStorage === "undefined" || !localStorage) return null;
+        return normalizeLang(localStorage.getItem("greendensmc.lang"));
+      } catch (e) { return null; }
+    }
+
+    function saveStoredLanguage(lang) {
+      try {
+        if (typeof localStorage !== "undefined" && localStorage)
+          localStorage.setItem("greendensmc.lang", lang);
+      } catch (e) { }
+    }
+
+    function browserLanguage() {
+      try {
+        if (typeof navigator === "undefined" || !navigator) return null;
+        const l = navigator.language ||
+          (navigator.languages && navigator.languages[0]) || "";
+        return normalizeLang(l);
+      } catch (e) { return null; }
+    }
+
+    function detectInitialLang() {
+      return queryLanguage() || referrerLanguage() || storedLanguage() || browserLanguage() || "en";
+    }
+
+    function speciesLabel(key) {
+      return (LANG === "sv" && SPECIES_SV[key]) ? SPECIES_SV[key] : key;
+    }
+
+    function tr(key, vars) {
+      const dict = STR[LANG] || STR.en;
+      let s = (dict && dict[key] != null) ? dict[key] : STR.en[key];
+      if (s == null) return key;
+      if (vars) {
+        s = String(s).replace(/\{(\w+)\}/g, (m, k) =>
+          (vars[k] != null ? String(vars[k]) : m));
+      }
+      return s;
+    }
+
+    function applyLanguage() {
+      if (typeof document !== "undefined" && document) {
+        if (document.documentElement) document.documentElement.lang = LANG;
+        document.title = tr("doc.title");
+        if (document.querySelectorAll) {
+          const els = document.querySelectorAll("[data-i18n]");
+          for (let i = 0; i < els.length; i++) {
+            const k = els[i].getAttribute && els[i].getAttribute("data-i18n");
+            if (k) els[i].textContent = tr(k);
+          }
+        }
+      }
+      const sel = $("species");
+      if (sel && sel.options) {
+        for (let i = 0; i < sel.options.length; i++) {
+          sel.options[i].textContent = speciesLabel(sel.options[i].value);
+        }
+      }
+      const enBtn = $("langEn"), svBtn = $("langSv"), sw = $("langSwitch");
+      if (sw && sw.setAttribute) sw.setAttribute("aria-label", tr("lang.label"));
+      if (enBtn && enBtn.classList) {
+        if (LANG === "en") enBtn.classList.add("active"); else enBtn.classList.remove("active");
+        if (enBtn.setAttribute) enBtn.setAttribute("aria-pressed", LANG === "en" ? "true" : "false");
+      }
+      if (svBtn && svBtn.classList) {
+        if (LANG === "sv") svBtn.classList.add("active"); else svBtn.classList.remove("active");
+        if (svBtn.setAttribute) svBtn.setAttribute("aria-pressed", LANG === "sv" ? "true" : "false");
+      }
+      if ($("pattern")) applyPattern();
+    }
+
+    function syncUrlLanguage(lang) {
+      try {
+        const loc = pageLocation();
+        if (!loc || typeof history === "undefined" || !history || !history.replaceState) return;
+        let search = String(loc.search || "");
+        if (/[?&](?:lang|language|locale)=/i.test(search)) {
+          search = search.replace(/([?&](?:lang|language|locale)=)[^&#]*/i, "$1" + lang);
+        } else {
+          search = (search ? search + "&" : "?") + "lang=" + lang;
+        }
+        history.replaceState(null, "", String(loc.pathname || "") + search + String(loc.hash || ""));
+      } catch (e) { }
+    }
+
+    function notifyParent() {
+      try {
+        if (typeof window === "undefined" || !window) return;
+        const p = window.parent;
+        if (!p || p === window) return;
+        p.postMessage({ type: "greendensmc:language", lang: LANG }, "*");
+      } catch (e) { }
+    }
+
+    function requestParentLanguage() {
+      try {
+        if (typeof window === "undefined" || !window) return;
+        const p = window.parent;
+        if (!p || p === window) return;
+        p.postMessage({ type: "greendensmc:request-language" }, "*");
+      } catch (e) { }
+    }
+
+    function onParentMessage(ev) {
+      if (!ev) return;
+      const d = ev.data;
+      let lang = null;
+      if (typeof d === "string") {
+        const m = /(?:lang(?:uage)?|locale)\s*[:=]\s*([a-z][a-z\-_]*)/i.exec(d);
+        lang = normalizeLang(m ? m[1] : d);
+      } else if (d && typeof d === "object") {
+        const type = String(d.type || d.event || "").toLowerCase();
+        if (!type || /lang/.test(type)) {
+          lang = normalizeLang(d.lang != null ? d.lang :
+            (d.language != null ? d.language : d.locale));
+        }
+      }
+      if (lang) setLanguage(lang, { persist: false, notify: false });
+    }
+
+    function setLanguage(lang, opts) {
+      opts = opts || {};
+      const next = normalizeLang(lang) || "en";
+      const changed = next !== LANG;
+      LANG = next;
+      applyLanguage();
+      if (opts.persist) { saveStoredLanguage(LANG); syncUrlLanguage(LANG); }
+      if (opts.notify) notifyParent();
+      if (changed) run(LAST ? LAST.sel.slice() : undefined);
+    }
+
+    STR.en = {
+      "doc.title": `Green moisture content and oven dry density estimator`,
+      "header.title": `Green moisture content and oven dry density estimator`,
+      "header.subtitle": `Rough estimator of green moisture content and oven dry density via log dimension, sawing pattern and sapwood/heartwood properties of 1000 logs.`,
+      "lang.label": `Language`,
+      "species.heading": `Species properties`,
+      "species.label": `Species (defaults editable)`,
+      "species.mcSap": `Sapwood MC (%)`,
+      "species.mcHeart": `Heartwood MC (%)`,
+      "species.rhoMin": `Species minimum oven-dry density (kg/m³, OD volume)`,
+      "species.rhoMax": `Species maximum oven-dry density (kg/m³, OD volume)`,
+      "species.heartFrac": `Heartwood diameter fraction — min and max (0–1)`,
+      "species.min": `Minimum`,
+      "species.max": `Maximum`,
+      "log.heading": `Log`,
+      "log.dSmall": `Small-end diameter (mm)`,
+      "log.dLarge": `Large-end diameter (mm)`,
+      "log.length": `Log length (m)`,
+      "pattern.heading": `Sawing pattern`,
+      "pattern.label": `Pattern`,
+      "pattern.tnt": `Through-and-through (live sawing)`,
+      "pattern.cant": `Cant + side boards`,
+      "saw.thickSide": `Side board thickness (mm)`,
+      "saw.kerf": `Kerf (mm)`,
+      "saw.cantWidth": `Cant width (mm — fixed width, cut as tall as the log allows; 0 = none)`,
+      "saw.minBoardLen": `Shortest board length (mm)`,
+      "saw.waneWidthFrac": `Max wane in width (fraction of width)`,
+      "saw.waneThickFrac": `Max wane in thickness (fraction of thickness)`,
+      "btn.calc": `Calculate`,
+      "btn.csv": `Export CSV`,
+      "btn.print": `Print / PDF`,
+      "results.heading": `Per-board results`,
+      "results.empty": `Enter inputs and press Calculate.`,
+      "pattern.cant.lblThickCore": `Core board thickness (mm)`,
+      "pattern.cant.lblSideWidth": `Board width (mm)`,
+      "pattern.cant.h2Side": `Side board`,
+      "pattern.cant.hint": `The log is cut into a central cant (resawn into core boards), boards above and below it and boards on both flanks (side boards).`,
+      "pattern.tnt.lblThickCore": `Board thickness (mm)`,
+      "pattern.tnt.lblSideWidth": `Board width (mm)`,
+      "pattern.tnt.h2Side": `Boards and wane`,
+      "pattern.tnt.hint": `The log is cut straight into parallel boards of the board thickness, each edged to the board width. The wane limits and the shortest board length apply here too.`,
+      "noBoards.cant": `No boards fit this log with the chosen thicknesses/kerf/cant. Reduce the core or side board thickness, cant width or kerf, allow more wane in the Side board section, or use a larger log.`,
+      "noBoards.tnt": `No boards fit this log with the chosen board thickness and kerf. Reduce the board thickness or kerf, allow more wane in the Boards and wane section, or use a larger log.`,
+      "validation.check": `⚠ Please check the highlighted input fields (highlighted: {bad}). Both "." and "," work as decimal separator; small-end diameter, board thicknesses and log length are required.`,
+      "validation.sideWidth.cant": `sideWidth (narrower than the side board thickness)`,
+      "validation.sideWidth.tnt": `sideWidth (narrower than the board thickness)`,
+      "table.col.board": `Board`,
+      "table.col.thick": `Thickness (mm)`,
+      "table.col.widthSawn": `Width sawn (mm)`,
+      "table.col.length": `Length (m)`,
+      "table.col.waneTrim": `Wane trim`,
+      "table.col.heart": `Heartwood %`,
+      "table.col.sap": `Sapwood %`,
+      "table.col.mc": `MC % avg (min–max)`,
+      "table.col.rho": `Oven-dry density kg/m³ — avg (SD)`,
+      "trim.full": `full length`,
+      "trim.cut": `cut to {len} m`
+    };
+
+    Object.assign(STR.en, {
+      "note.cant": `Sawing model: the cant takes the middle of the log and is resawn into core boards of the core board thickness. The cant keeps the width you type — it is cut as tall as the log allows, so the number of core boards grows with the log diameter instead of being limited by that width (a width so wide that not even one core board would fit is clamped, with a warning). The boards above and below the cant and the boards on both flanks are side boards, sawn to the side board thickness and edged to the side board width (never wider than the cant). Wane — wood missing at a board corner because the board reaches past the log — is trimmed: each side board is cut back from the small end towards the large end until both wane limits are met. A side board is produced only if what is left is at least the shortest allowed board length; otherwise it is dropped (side boards are never edged down to a narrower width). Wane inside the limits is not counted as wood: volumes, masses, moisture content and density all refer to solid (wane-free) wood.`,
+      "note.tnt": `Sawing model: live (through-and-through) sawing cuts the log straight into parallel boards of the board thickness, from the top bark side across the pith to the bottom bark side. Every board is edged to the board width (never wider than the small-end chord). Wane — wood missing at a board corner because the board reaches past the log — is trimmed: each board is cut back from the small end towards the large end until both wane limits are met. A board is produced only if what is left is at least the shortest allowed board length; otherwise it is dropped (boards are never edged down to a narrower width). Wane inside the limits is not counted as wood: volumes, masses, moisture content and density all refer to solid (wane-free) wood.`,
+      "note.shared": `Assumptions: circular cross-section; linear taper, board widths limited by the small end; no within-zone MC gradient. The density inputs give the SPECIES minimum and maximum oven-dry density (oven-dry mass / oven-dry volume); within each log the radial density range is 0.7 × the species range, placed randomly inside the species range for every log, so all densities stay within the species bounds. Heartwood and sapwood MC vary between logs with SD = 5 % of the given values. The heartwood fraction is sampled 1000 times (one sample per simulated log) from a normal distribution centred on (min + max)/2 with SD = (max − min)/4, kept within [min, max]; sampling is seeded and therefore reproducible. Expected accuracy roughly ±10–15 % on MC — for charge planning and logistics, not payment grading. Calibrate species values against your own mill measurements. Numeric inputs accept both "." and "," as decimal separator.`,
+      "table.naming.cant": `Board naming: <b>Core 1…n</b> are the boards resawn from the cant (centre of the log, tag C), <b>Side 1…n</b> are the side boards above and below the cant (tag S) and <b>Side R1 / Side L1</b> are the boards on the flanks (tags R and L). “Width sawn” is the board width as sawn, so it includes the wane the board keeps inside the wane limits and can be wider than the cant. Lumber volume counts the boards as sawn (its wane included), and “Solid wood” excludes it, so a waney side board holds less wood than its sawn width × thickness × length.`,
+      "table.naming.tnt": `Board naming: live sawing cuts no cant and no flanks, so every board is a plain parallel board numbered <b>Board 1…n</b> (tag B) from the top bark side, across the pith, to the bottom bark side. “Width sawn” is the board width as sawn, so it includes the wane the board keeps inside the wane limits and is at most the board width you typed. Lumber volume counts the boards as sawn (its wane included), and “Solid wood” excludes it, so a waney board holds less wood than its sawn width × thickness × length.`,
+      "table.totals1": `<p style="font-size:.9rem"><b>Solid wood</b> {solid} m³ · <b>Recovery</b> {recovery} % of the log as sawn lumber ({solidPct} % as solid wood excl. wane)</p>`,
+      "table.totals2": `<p style="font-size:.9rem;margin:8px 0 0"><b>Total lumber volume</b> {lumber} m³ · <b>Total log volume</b> {log} m³</p>`,
+      "table.densityNote": `Oven-dry density = oven-dry mass / oven-dry volume, interpolated linearly from core to perimeter. Between logs, the radial density range is 0.7 × the species range and is placed randomly inside it, so each board’s density varies between logs — shown as avg (SD). Heart/Sap % are at the mean fraction.`,
+      "table.waneNote": `Wane trim — how the wane limits were applied: "full length" (the whole log meets the limits at this board width) or "cut to X m" (the board was shortened from the small end towards the large end so that the wane stays inside the limits). A side board is only produced if what is left is at least the shortest allowed board length — side boards are never edged down to a narrower width; those boards are listed as warnings above and produce no lumber. "Solid wood" is the wood the boards actually contain, over the length they really have; lumber volume also counts the wane that is left inside the limits. Heartwood and sapwood percentages are averaged over the board length.`
+    });
+
+    Object.assign(STR.en, {
+      "cross.heading": `Cross-section at mid-length of the log`,
+      "cross.caption.cant": `Side-board wane is trimmed: the board is cut back towards the large end until the wane limits are met, and is only produced if that leaves at least the shortest allowed board length`,
+      "cross.caption.tnt": `Board wane is trimmed: the board is cut back towards the large end until the wane limits are met, and is only produced if that leaves at least the shortest allowed board length`,
+      "cross.legend.cant": `<span style="color:#6ba8ec">■</span> side boards (sawn to the side board width; wane cut back, no shorter than the shortest board length) · <span style="color:#6cc46c">■</span> core boards · green ring = sapwood · light brown = Hmax zone · dark brown = always heartwood (Hmin)`,
+      "cross.legend.tnt": `<span style="color:#6ba8ec">■</span> boards (sawn to the board width; wane cut back, no shorter than the shortest board length) · green ring = sapwood · light brown = Hmax zone · dark brown = always heartwood (Hmin)`,
+      "cross.dims": `Ø{dSmall}/{dLarge} mm (mid-length Ø{mid} mm) · board widths limited by the small end`,
+      "selector.heading": `Boards included in the moisture content and oven dry density distribution`,
+      "selector.note": `Histogram pools the MC values of the selected boards over all {n} runs. Select all for the whole-log distribution, or a single board for its own.`,
+      "hist.selectBoard": `Select at least one board.`,
+      "hist.avg": `Avg.`,
+      "hist.sd": `SDev.`,
+      "hist.min": `Min.`,
+      "hist.max": `Max.`,
+      "hist.mcLabel": `Moisture content distribution`,
+      "hist.rhoLabel": `Oven-dry density distribution (OD volume)`,
+      "hist.caption": `Boards: {sel} · {vals} values from {runs} runs`
+    });
+
+    STR.sv = {
+      "doc.title": `Beräknare för råfuktkvot och torrdensitet`,
+      "header.title": `Beräknare för råfuktkvot och torrdensitet`,
+      "header.subtitle": `Grov uppskattning av råfuktkvot och torrdensitet utifrån stockdimensioner, sågmönster samt splint- och kärnvedsegenskaper för 1000 stockar.`,
+      "lang.label": `Språk`,
+      "species.heading": `Träslagsegenskaper`,
+      "species.label": `Träslag (standardvärden kan ändras)`,
+      "species.mcSap": `Splintfuktkvot (%)`,
+      "species.mcHeart": `Kärnvedsfuktkvot (%)`,
+      "species.rhoMin": `Träslagets minsta torrdensitet (kg/m³, torkad volym)`,
+      "species.rhoMax": `Träslagets största torrdensitet (kg/m³, torkad volym)`,
+      "species.heartFrac": `Kärnvedsdiameter som andel — min och max (0–1)`,
+      "species.min": `Min`,
+      "species.max": `Max`,
+      "log.heading": `Stock`,
+      "log.dSmall": `Toppdiameter (mm)`,
+      "log.dLarge": `Rotändsdiameter (mm)`,
+      "log.length": `Stocklängd (m)`,
+      "pattern.heading": `Sågmönster`,
+      "pattern.label": `Mönster`,
+      "pattern.tnt": `Genomgående sågning (genomsågning)`,
+      "pattern.cant": `Block + sidobrädor (fyrsågning)`,
+      "saw.thickSide": `Sidobrädans tjocklek (mm)`,
+      "saw.kerf": `Sågspår (mm)`,
+      "saw.cantWidth": `Blockbredd (mm — fast bredd, sågas så hög som stocken tillåter; 0 = inget block)`,
+      "saw.minBoardLen": `Kortaste brädlängd (mm)`,
+      "saw.waneWidthFrac": `Max vankant i bredd (andel av bredden)`,
+      "saw.waneThickFrac": `Max vankant i tjocklek (andel av tjockleken)`,
+      "btn.calc": `Beräkna`,
+      "btn.csv": `Exportera CSV`,
+      "btn.print": `Skriv ut / PDF`,
+      "results.heading": `Resultat per bräda`,
+      "results.empty": `Ange värden och tryck på Beräkna.`,
+      "pattern.cant.lblThickCore": `Centrumbrädans tjocklek (mm)`,
+      "pattern.cant.lblSideWidth": `Brädbredd (mm)`,
+      "pattern.cant.h2Side": `Sidobräda`,
+      "pattern.cant.hint": `Stocken sågas till ett centrerat block (som delas upp i centrumbrädor), brädor ovanför och under blocket samt brädor på båda flankerna (sidobrädor).`,
+      "pattern.tnt.lblThickCore": `Brädtjocklek (mm)`,
+      "pattern.tnt.lblSideWidth": `Brädbredd (mm)`,
+      "pattern.tnt.h2Side": `Brädor och vankant`,
+      "pattern.tnt.hint": `Stocken sågas rakt igenom till parallella brädor med brädtjockleken; varje bräda kantas till brädbredden. Vankantgränserna och den kortaste brädlängden gäller även här.`,
+      "noBoards.cant": `Inga brädor får plats i stocken med valda tjocklekar/sågspår/block. Minska centrumbrädans eller sidobrädans tjocklek, blockbredden eller sågspåret, tillåt mer vankant i avsnittet Sidobräda, eller använd en större stock.`,
+      "noBoards.tnt": `Inga brädor får plats i stocken med vald brädtjocklek och sågspår. Minska brädtjockleken eller sågspåret, tillåt mer vankant i avsnittet Brädor och vankant, eller använd en större stock.`,
+      "validation.check": `⚠ Kontrollera de markerade inmatningsfälten (markerade: {bad}). Både "." och "," fungerar som decimaltecken; toppdiameter, brädtjocklekar och stocklängd krävs.`,
+      "validation.sideWidth.cant": `sideWidth (smalare än sidobrädans tjocklek)`,
+      "validation.sideWidth.tnt": `sideWidth (smalare än brädtjockleken)`,
+      "table.col.board": `Bräda`,
+      "table.col.thick": `Tjocklek (mm)`,
+      "table.col.widthSawn": `Sågad bredd (mm)`,
+      "table.col.length": `Längd (m)`,
+      "table.col.waneTrim": `Vankantkapning`,
+      "table.col.heart": `Kärnved %`,
+      "table.col.sap": `Splint %`,
+      "table.col.mc": `Fuktkvot % medel (min–max)`,
+      "table.col.rho": `Torrdensitet kg/m³ — medel (SD)`,
+      "trim.full": `full längd`,
+      "trim.cut": `kapad till {len} m`
+    };
+
+    Object.assign(STR.sv, {
+      "note.cant": `Sågmodell: Blocket tar mitten av stocken och delas upp i centrumbrädor med centrumbrädans tjocklek. Blocket behåller bredden du anger — det sågas så högt som stocken tillåter, så antalet centrumbrädor ökar med stockdiametern i stället för att begränsas av bredden (en bredd som är så stor att inte ens en centrumbräda får plats begränsas, med en varning). Brädorna ovanför och under blocket samt brädorna på båda flankerna är sidobrädor, sågade till sidobrädans tjocklek och kantade till sidobrädans bredd (aldrig bredare än blocket). Vankant — ved som saknas i ett brädshörn eftersom brädan når utanför stocken — kapas bort: varje sidobräda kapas från toppänden mot rotänden tills båda vankantgränserna är uppfyllda. En sidobräda tas bara fram om det som återstår är minst den kortaste tillåtna brädlängden; annars kasseras den (sidobrädor kantas aldrig ned till en smalare bredd). Vankant inom gränserna räknas inte som ved: volymer, massor, fuktkvot och densitet avser all fast (vankantfri) ved.`,
+      "note.tnt": `Sågmodell: Genomsågning sågar stocken rakt igenom till parallella brädor med brädtjockleken, från övre barksidan över märgen till nedre barksidan. Varje bräda kantas till brädbredden (aldrig bredare än kordan vid toppdiametern). Vankant — ved som saknas i ett brädshörn eftersom brädan når utanför stocken — kapas bort: varje bräda kapas från toppänden mot rotänden tills båda vankantgränserna är uppfyllda. En bräda tas bara fram om det som återstår är minst den kortaste tillåtna brädlängden; annars kasseras den (brädor kantas aldrig ned till en smalare bredd). Vankant inom gränserna räknas inte som ved: volymer, massor, fuktkvot och densitet avser all fast (vankantfri) ved.`,
+      "note.shared": `Antaganden: cirkulärt tvärsnitt; linjär avsmalning, brädbredder begränsade av toppdiametern; ingen fuktkvotsgradient inom zonerna. Densitetsingångarna anger träslagets minsta och största torrdensitet (torr massa / torkad volym); inom varje stock är det radiella densitetsintervallet 0,7 × träslagets intervall och placeras slumpmässigt inom träslagets intervall för varje stock, så alla densiteter håller sig inom träslagets gränser. Kärnvedens och splintens fuktkvot varierar mellan stockar med SD = 5 % av de angivna värdena. Kärnvedsandelen samplas 1000 gånger (ett prov per simulerad stock) från en normalfördelning centrerad på (min + max)/2 med SD = (max − min)/4, begränsad till [min, max]; samplingen är seedad och därmed reproducerbar. Förväntad noggrannhet ungefär ±10–15 % på fuktkvoten — för chargplanering och logistik, inte för betalningssortering. Kalibrera träslagsvärdena mot dina egna mätningar på sågverket. Numeriska inmatningar accepterar både "." och "," som decimaltecken.`,
+      "table.naming.cant": `Brädnamn: <b>Centrumbräda 1…n</b> är brädorna som delats upp från blocket (stockens mitt, tagg C), <b>Sidobräda 1…n</b> är sidobrädorna ovanför och under blocket (tagg S) och <b>Sidobräda H1 / Sidobräda V1</b> är brädorna på flankerna (taggar H och V). ”Sågad bredd” är brädans bredd så som den sågats, så den inkluderar den vankant som brädan behåller inom vankantgränserna och kan vara bredare än blocket. Sågad volym räknar brädorna som sågade (med vankant), och ”Fast ved” räknar bort den, så en vankantad sidobräda innehåller mindre ved än dess sågade bredd × tjocklek × längd.`,
+      "table.naming.tnt": `Brädnamn: Genomsågning sågar inget block och inga flanker, så varje bräda är en vanlig parallell bräda numrerad <b>Bräda 1…n</b> (tagg B) från övre barksidan, över märgen, till nedre barksidan. ”Sågad bredd” är brädans bredd så som den sågats, så den inkluderar den vankant som brädan behåller inom vankantgränserna och är högst den brädbredd du angav. Sågad volym räknar brädorna som sågade (med vankant), och ”Fast ved” räknar bort den, så en vankantad bräda innehåller mindre ved än dess sågade bredd × tjocklek × längd.`,
+      "table.totals1": `<p style="font-size:.9rem"><b>Fast ved</b> {solid} m³ · <b>Utbyte</b> {recovery} % av stocken som sågat virke ({solidPct} % som fast ved utan vankant)</p>`,
+      "table.totals2": `<p style="font-size:.9rem;margin:8px 0 0"><b>Total sågad volym</b> {lumber} m³ · <b>Total stockvolym</b> {log} m³</p>`,
+      "table.densityNote": `Torrdensitet = torr massa / torkad volym, linjärt interpolerad från centrum till periferi. Mellan stockar är det radiella densitetsintervallet 0,7 × träslagets intervall och placeras slumpmässigt inom det, så varje brädas densitet varierar mellan stockar — visas som medel (SD). Kärnved/splint % avser medelvärdet av kärnvedsandelen.`,
+      "table.waneNote": `Vankantkapning — hur vankantgränserna tillämpades: ”full längd” (hela stocken uppfyller gränserna vid denna brädbredd) eller ”kapad till X m” (brädan kortades från toppänden mot rotänden så att vankanten hålls inom gränserna). En sidobräda tas bara fram om det som återstår är minst den kortaste tillåtna brädlängden — sidobrädor kantas aldrig ned till en smalare bredd; sådana brädor visas som varningar ovan och ger inget virke. ”Fast ved” är den ved brädorna faktiskt innehåller, över den längd de verkligen har; sågad volym räknar även den vankant som ligger inom gränserna. Kärnveds- och splintandelarna är medelvärden över brädans längd.`
+    });
+
+    Object.assign(STR.sv, {
+      "cross.heading": `Tvärsnitt vid stockens halva längd`,
+      "cross.caption.cant": `Vankant på sidobrädor kapas: brädan kapas mot rotänden tills vankantgränserna är uppfyllda, och tas bara fram om det som återstår är minst den kortaste tillåtna brädlängden`,
+      "cross.caption.tnt": `Vankant på brädor kapas: brädan kapas mot rotänden tills vankantgränserna är uppfyllda, och tas bara fram om det som återstår är minst den kortaste tillåtna brädlängden`,
+      "cross.legend.cant": `<span style="color:#6ba8ec">■</span> sidobrädor (sågas till sidobrädans bredd; vankanten kapas, kortare än minsta brädlängd tillåts inte) · <span style="color:#6cc46c">■</span> centrumbrädor · grön ring = splint · ljusbrun = Hmax-zon · mörkbrun = alltid kärnved (Hmin)`,
+      "cross.legend.tnt": `<span style="color:#6ba8ec">■</span> brädor (sågas till brädbredden; vankanten kapas, kortare än minsta brädlängd tillåts inte) · grön ring = splint · ljusbrun = Hmax-zon · mörkbrun = alltid kärnved (Hmin)`,
+      "cross.dims": `Ø{dSmall}/{dLarge} mm (Ø{mid} mm vid halva längden) · brädbredder begränsas av toppdiametern`,
+      "selector.heading": `Brädor som ingår i fördelningen av fuktkvot och torrdensitet`,
+      "selector.note": `Histogrammet samlar fuktkvotsvärdena för valda brädor över alla {n} körningar. Välj alla för hela stockens fördelning, eller en enskild bräda för dess egen fördelning.`,
+      "hist.selectBoard": `Välj minst en bräda.`,
+      "hist.avg": `Medel`,
+      "hist.sd": `Std.avv.`,
+      "hist.min": `Min.`,
+      "hist.max": `Max.`,
+      "hist.mcLabel": `Fördelning av fuktkvot`,
+      "hist.rhoLabel": `Fördelning av torrdensitet (torkad volym)`,
+      "hist.caption": `Brädor: {sel} · {vals} värden från {runs} körningar`
+    });
 
     // The two sawing patterns do not use the same inputs. Live sawing has no
     // cant and no separate side board thickness, so those field groups are
@@ -794,18 +1285,18 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
     const PATTERN_UI = {
       cant: {
         hide: [],                                   // field groups / notes to hide
-        lblThickCore: "Core board thickness (mm)",
-        lblSideWidth: "Board width (mm)",
-        h2Side: "Side board",
-        hint: "The log is cut into a central cant (resawn into core boards), boards above and below it and boards on both flanks (side boards).",
+        lblThickCore: "pattern.cant.lblThickCore",
+        lblSideWidth: "pattern.cant.lblSideWidth",
+        h2Side: "pattern.cant.h2Side",
+        hint: "pattern.cant.hint",
         note: "noteCant"
       },
       tnt: {
         hide: ["fThickSide", "fCantWidth", "noteCant"],
-        lblThickCore: "Board thickness (mm)",
-        lblSideWidth: "Board width (mm)",
-        h2Side: "Boards and wane",
-        hint: "The log is cut straight into parallel boards of the board thickness, each edged to the board width. The wane limits and the shortest board length apply here too.",
+        lblThickCore: "pattern.tnt.lblThickCore",
+        lblSideWidth: "pattern.tnt.lblSideWidth",
+        h2Side: "pattern.tnt.h2Side",
+        hint: "pattern.tnt.hint",
         note: "noteTnt"
       }
     };
@@ -821,27 +1312,39 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
       // a lone field in the thickness row then takes the whole row
       if (cfg.hide.includes("fThickSide")) $("rowThick").classList.add("one");
       else $("rowThick").classList.remove("one");
-      $("lblThickCore").textContent = cfg.lblThickCore;
-      $("lblSideWidth").textContent = cfg.lblSideWidth;
-      $("h2Side").textContent = cfg.h2Side;
-      $("patternHint").textContent = cfg.hint;
+      $("lblThickCore").textContent = tr(cfg.lblThickCore);
+      $("lblSideWidth").textContent = tr(cfg.lblSideWidth);
+      $("h2Side").textContent = tr(cfg.h2Side);
+      $("patternHint").textContent = tr(cfg.hint);
     }
 
     // populate species dropdown + defaults
     (function init() {
+      LANG = detectInitialLang();
       const sel = $("species");
       Object.keys(ENGINE.SPECIES).forEach(k => {
-        const o = document.createElement("option"); o.value = k; o.textContent = k;
+        const o = document.createElement("option"); o.value = k; o.textContent = speciesLabel(k);
         sel.appendChild(o);
       });
       sel.addEventListener("change", () => applySpecies(ENGINE.SPECIES[sel.value]));
       applySpecies(ENGINE.SPECIES[sel.value]);
-      $("calc").addEventListener("click", run);
+      $("calc").addEventListener("click", () => run());
       $("csv").addEventListener("click", exportCsv);
       $("print").addEventListener("click", () => window.print());
       // a new pattern means new fields and new labels, so recalculate at once
       $("pattern").addEventListener("change", () => { applyPattern(); run(); });
-      applyPattern();
+      const enBtn = $("langEn"), svBtn = $("langSv");
+      if (enBtn && enBtn.addEventListener) enBtn.addEventListener("click", () => {
+        setLanguage("en", { persist: true, notify: true });
+      });
+      if (svBtn && svBtn.addEventListener) svBtn.addEventListener("click", () => {
+        setLanguage("sv", { persist: true, notify: true });
+      });
+      if (typeof window !== "undefined" && window && window.addEventListener) {
+        window.addEventListener("message", onParentMessage);
+      }
+      requestParentLanguage();
+      applyLanguage();
       run();   // show results immediately with the built-in defaults
     })();
 
@@ -872,7 +1375,8 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
         thickCore: num("thickCore"), thickSide: num("thickSide"), kerf: num("kerf"),
         cantWidth: num("cantWidth"),
         sideWidth: num("sideWidth"), minBoardLen: num("minBoardLen"),
-        waneWidthFrac: num("waneWidthFrac"), waneThickFrac: num("waneThickFrac")
+        waneWidthFrac: num("waneWidthFrac"), waneThickFrac: num("waneThickFrac"),
+        lang: LANG
       };
     }
 
@@ -911,7 +1415,7 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
       return { base, fracs, perBoard, dens, mcSapV, mcHeartV };
     }
 
-    function run() {
+    function run(keepSel) {
       const p = readParams();
       if (!isFinite(p.dLarge)) p.dLarge = p.dSmall;   // blank = same as small end
       const isCant = p.pattern === "cant";
@@ -942,17 +1446,17 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
       const tRef = isCant ? p.thickSide : p.thickCore;
       if (p.sideWidth < tRef && !$("sideWidth").classList.contains("bad")) {
         $("sideWidth").classList.add("bad");
-        bad.push("sideWidth (narrower than the " + (isCant ? "side board" : "board") + " thickness)");
+        bad.push(tr(isCant ? "validation.sideWidth.cant" : "validation.sideWidth.tnt"));
       }
       if (bad.length) {
-        $("boardTable").innerHTML = '<p class="note" style="color:#b3541e">⚠ Please check the highlighted input fields' +
-          ' (highlighted: ' + bad.join(", ") + '). Both "." and "," work as decimal separator; ' +
-          'small-end diameter, board thicknesses and log length are required.</p>';
+        $("boardTable").innerHTML = '<p class="note" style="color:#b3541e">' +
+          tr("validation.check", { bad: bad.join(", ") }) + '</p>';
         return;
       }
       $("boardTable").innerHTML = "";   // clear any previous message
       LAST = { p, ...buildDistribution(p, 1000) };
-      LAST.sel = LAST.perBoard.map(() => true);   // all boards selected initially
+      LAST.sel = (keepSel && keepSel.length === LAST.perBoard.length)
+        ? keepSel.slice() : LAST.perBoard.map(() => true);   // all boards selected initially
       renderAll();
     }
 
@@ -962,13 +1466,8 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
       let warnHtml = "";
       for (const w of r.warnings) warnHtml += '<p class="note" style="color:#b3541e">⚠ ' + w + '</p>';
       if (!r.boards.length) {
-        $("boardTable").innerHTML = warnHtml + (isCant
-          ? '<p class="note">No boards fit this log with the chosen thicknesses/kerf/cant. ' +
-          'Reduce the core or side board thickness, cant width or kerf, allow more wane in the Side board section, ' +
-          'or use a larger log.</p>'
-          : '<p class="note">No boards fit this log with the chosen board thickness and kerf. ' +
-          'Reduce the board thickness or kerf, allow more wane in the Boards and wane section, ' +
-          'or use a larger log.</p>');
+        $("boardTable").innerHTML = warnHtml + '<p class="note">' +
+          tr(isCant ? "noBoards.cant" : "noBoards.tnt") + '</p>';
         $("chart").innerHTML = ""; $("cross").innerHTML = "";
         $("boardSelect").innerHTML = ""; $("chartRho").innerHTML = "";
         return;
@@ -998,22 +1497,13 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
       const logVol = Math.PI / 12 * p.length * (D0 * D0 + D0 * D1 + D1 * D1);
       // live sawing produces no cant and no flanks, so its board naming and
       // width limits are explained separately
-      const nameNote = p.pattern === "cant"
-        ? '<p class="note">Board naming: <b>Core 1…n</b> are the boards resawn from the cant (centre of the log, tag C),' +
-        ' <b>Side 1…n</b> are the side boards above and below the cant (tag S) and <b>Side R1 / Side L1</b> are the' +
-        ' boards on the flanks (tags R and L). “Width sawn” is the board width as sawn, so it includes the wane the' +
-        ' board keeps inside the wane limits and can be wider than the cant. Lumber volume counts the boards as sawn' +
-        ' (its wane included), and “Solid wood” excludes it, so a waney side board holds less wood than its sawn' +
-        ' width × thickness × length.</p>'
-        : '<p class="note">Board naming: live sawing cuts no cant and no flanks, so every board is a plain parallel' +
-        ' board numbered <b>Board 1…n</b> (tag B) from the top bark side, across the pith, to the bottom bark side.' +
-        ' “Width sawn” is the board width as sawn, so it includes the wane the board keeps inside the wane limits and' +
-        ' is at most the board width you typed. Lumber volume counts the boards as sawn (its wane included), and' +
-        ' “Solid wood” excludes it, so a waney board holds less wood than its sawn width × thickness × length.</p>';
-      let html = warnHtml + '<table><tr><th>Board</th><th>Thickness (mm)</th><th>Width sawn (mm)</th>' +
-        '<th>Length (m)</th><th>Wane trim</th>' +
-        '<th>Heartwood %</th><th>Sapwood %</th><th>MC % avg (min–max)</th>' +
-        '<th>Oven-dry density kg/m³ — avg (SD)</th></tr>';
+      const nameNote = '<p class="note">' +
+        tr(p.pattern === "cant" ? "table.naming.cant" : "table.naming.tnt") + '</p>';
+      let html = warnHtml + '<table><tr><th>' + tr("table.col.board") + '</th><th>' + tr("table.col.thick") +
+        '</th><th>' + tr("table.col.widthSawn") + '</th>' +
+        '<th>' + tr("table.col.length") + '</th><th>' + tr("table.col.waneTrim") + '</th>' +
+        '<th>' + tr("table.col.heart") + '</th><th>' + tr("table.col.sap") + '</th><th>' + tr("table.col.mc") + '</th>' +
+        '<th>' + tr("table.col.rho") + '</th></tr>';
       LAST.perBoard.forEach((pb, i) => {
         const b = r.boards[i];
         const mc = stats(pb.values), rho = stats(pb.rhos);
@@ -1026,36 +1516,31 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
           '<td><b>' + fmt(rho.mean, 0) + '</b> (' + fmt(rho.sd, 0) + ')</td></tr>';
       });
       html += '</table>' +
-        '<p style="font-size:.9rem"><b>Solid wood</b> ' + fmt(solidVol, 3) + ' m³ · <b>Recovery</b> ' +
-        fmt(100 * lumberVol / logVol, 2) + ' % of the log as sawn lumber (' +
-        fmt(100 * solidVol / logVol, 2) + ' % as solid wood excl. wane)</p>' +
-        '<p style="font-size:.9rem;margin:8px 0 0"><b>Total lumber volume</b> ' +
-        fmt(lumberVol, 3) + ' m³ · <b>Total log volume</b> ' + fmt(logVol, 2) + ' m³</p>' +
+        tr("table.totals1", {
+          solid: fmt(solidVol, 3), recovery: fmt(100 * lumberVol / logVol, 2),
+          solidPct: fmt(100 * solidVol / logVol, 2)
+        }) +
+        tr("table.totals2", { lumber: fmt(lumberVol, 3), log: fmt(logVol, 2) }) +
         nameNote +
-        '<p class="note">Oven-dry density = oven-dry mass / oven-dry volume, interpolated ' +
-        'linearly from core to perimeter. Between logs, the radial density range is 0.7 × the species ' +
-        'range and is placed randomly inside it, so each board’s density varies between logs — shown ' +
-        'as avg (SD). Heart/Sap % are at the mean fraction.</p>';
-      html += '<p class="note">Wane trim — how the wane limits were applied: "full length" (the whole log meets the limits at ' +
-        'this board width) or "cut to X m" (the board was shortened from the small end towards the large end so that the wane ' +
-        'stays inside the limits). A side board is only produced if what is left is at least the shortest allowed board ' +
-        'length — side boards are never edged down to a narrower width; those boards are listed as warnings above and ' +
-        'produce no lumber. "Solid wood" is the wood the boards actually contain, over the length they really have; lumber ' +
-        'volume also counts the wane that is left inside the limits. Heartwood and sapwood percentages are averaged over ' +
-        'the board length.</p>';
+        '<p class="note">' + tr("table.densityNote") + '</p>' +
+        '<p class="note">' + tr("table.waneNote") + '</p>';
       $("boardTable").innerHTML = html;
     }
 
     // What the wane limits did to a side board.
     function trimText(b) {
-      if (b.trim === "cut") return "cut to " + fmt(b.length, 2) + " m";
-      return "full length";
+      if (b.trim === "cut") return tr("trim.cut", { len: fmt(b.length, 2) });
+      return tr("trim.full");
     }
 
     // Short tag shared by the cross-section diagram and the MC chart.
     function shortTag(b) {
-      return b.label.replace("Core ", "C").replace("Side R", "R")
-        .replace("Side L", "L").replace("Side ", "S").replace("Board ", "B");
+      let t = String(b.label);
+      t = t.replace(/^Centrumbräda /, "C").replace(/^Sidobräda H/, "H")
+        .replace(/^Sidobräda V/, "V").replace(/^Sidobräda /, "S")
+        .replace(/^Bräda /, "B");
+      return t.replace(/^Core /, "C").replace(/^Side R/, "R")
+        .replace(/^Side L/, "L").replace(/^Side /, "S").replace(/^Board /, "B");
     }
 
     // Cross-section visualisation at mid-length of the log:
@@ -1067,7 +1552,7 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
       const rhMax = Rmid * p.heartFracMax;                  // maximum heartwood radius
       const S = 420, H = 404, C = S / 2;                 // diagram only; captions sit below the svg
       const sc = (C - 24) / Rmid;                           // mm -> px
-      let s = '<h2>Cross-section at mid-length of the log</h2>';
+      let s = '<h2>' + tr("cross.heading") + '</h2>';
       s += '<svg viewBox="0 0 ' + S + ' ' + H + '" width="' + S + '" style="max-width:100%">';
       // sapwood annulus (green), then Hmax disc (light brown), then Hmin disc (darker)
       s += '<circle cx="' + C + '" cy="' + C + '" r="' + (Rmid * sc) + '" fill="#a9c79a" stroke="#4a5c42" stroke-width="1.5"></circle>';
@@ -1094,31 +1579,28 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
       s += '</svg>';
       // Captions are HTML, not <text>: SVG text does not wrap and gets clipped
       // at the 420 px viewBox edge, which cut these lines off mid-sentence.
-      s += '<p class="note">' + (p.pattern === "cant" ? "Side-board" : "Board") +
-        ' wane is trimmed: the board is cut back towards the large end until the wane limits are met, and is only produced if that leaves at least the shortest allowed board length</p>';
+      s += '<p class="note">' +
+        tr(p.pattern === "cant" ? "cross.caption.cant" : "cross.caption.tnt") + '</p>';
       // Swatches are deliberately much lighter tints of the diagram's board
       // colours: at base strength the dark blue and dark green were too close in
       // lightness to tell apart as small glyphs. (Bare text had rendered them in
       // the note's grey, matching nothing at all.)
-      s += '<p class="note" style="margin:6px 0 0">' + (p.pattern === "cant"
-        ? '<span style="color:#6ba8ec">■</span> side boards (sawn to the side board width; wane cut back, no shorter than the shortest board length) · <span style="color:#6cc46c">■</span> core boards · '
-        : '<span style="color:#6ba8ec">■</span> boards (sawn to the board width; wane cut back, no shorter than the shortest board length) · ') +
-        'green ring = sapwood · light brown = Hmax zone · dark brown = always heartwood (Hmin)</p>';
-      s += '<p class="note" style="margin:6px 0 0">Ø' + p.dSmall + '/' + p.dLarge +
-        ' mm (mid-length Ø' + Math.round(2 * Rmid) + ' mm) · board widths limited by the small end</p>';
+      s += '<p class="note" style="margin:6px 0 0">' +
+        tr(p.pattern === "cant" ? "cross.legend.cant" : "cross.legend.tnt") + '</p>';
+      s += '<p class="note" style="margin:6px 0 0">' +
+        tr("cross.dims", { dSmall: p.dSmall, dLarge: p.dLarge, mid: Math.round(2 * Rmid) }) + '</p>';
       $("cross").innerHTML = s;
     }
 
     // ---- board selection + moisture-content distribution ----------------
     function renderSelector() {
-      let s = '<h2>Boards included in the moisture content and oven dry density distribution</h2><div style="display:flex;flex-wrap:wrap;gap:2px">';
+      let s = '<h2>' + tr("selector.heading") + '</h2><div style="display:flex;flex-wrap:wrap;gap:2px">';
       LAST.perBoard.forEach((pb, i) => {
         s += '<label style="display:flex;align-items:center;gap:4px;font-size:.85rem;margin:0 10px 0 0">' +
           '<input type="checkbox" id="selb' + i + '" ' + (LAST.sel[i] ? "checked" : "") +
           ' style="width:auto" onchange="onSel(' + i + ', this.checked)"> ' + pb.tag + '</label>';
       });
-      s += '</div><p class="note">Histogram pools the MC values of the selected boards over all ' +
-        LAST.fracs.length + ' runs. Select all for the whole-log distribution, or a single board for its own.</p>';
+      s += '</div><p class="note">' + tr("selector.note", { n: LAST.fracs.length }) + '</p>';
       $("boardSelect").innerHTML = s;
     }
 
@@ -1141,7 +1623,7 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
     // elId: target div, vals: data, xLabel: heading AND x-axis caption,
     // unit, decimals for stats, capText: full caption suffix.
     function drawHistogram(elId, vals, xLabel, unit, decimals, capText) {
-      if (!vals.length) { $(elId).innerHTML = "<p class='note'>Select at least one board.</p>"; return; }
+      if (!vals.length) { $(elId).innerHTML = "<p class='note'>" + tr("hist.selectBoard") + "</p>"; return; }
       const st = stats(vals);
       const W = 640, H = 300, padL = 46, padR = 16, padT = 14, padB = 52;
       const lo = st.min, hi = Math.max(st.max, st.min + 1e-6), span = hi - lo;
@@ -1174,10 +1656,10 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
       }
       // stats box (top right), like the reference figure
       s += '<g font-size="12" fill="#1c241c">' +
-        '<text x="' + (W - padR - 150) + '" y="' + (padT + 16) + '">Avg.  ' + fmt(st.mean, decimals) + ' ' + unit + '</text>' +
-        '<text x="' + (W - padR - 150) + '" y="' + (padT + 32) + '">SDev. ' + fmt(st.sd, decimals) + ' ' + unit + '</text>' +
-        '<text x="' + (W - padR - 150) + '" y="' + (padT + 48) + '">Min.  ' + fmt(st.min, decimals) + ' ' + unit + '</text>' +
-        '<text x="' + (W - padR - 150) + '" y="' + (padT + 64) + '">Max.  ' + fmt(st.max, decimals) + ' ' + unit + '</text></g>';
+        '<text x="' + (W - padR - 150) + '" y="' + (padT + 16) + '">' + tr("hist.avg") + '  ' + fmt(st.mean, decimals) + ' ' + unit + '</text>' +
+        '<text x="' + (W - padR - 150) + '" y="' + (padT + 32) + '">' + tr("hist.sd") + ' ' + fmt(st.sd, decimals) + ' ' + unit + '</text>' +
+        '<text x="' + (W - padR - 150) + '" y="' + (padT + 48) + '">' + tr("hist.min") + '  ' + fmt(st.min, decimals) + ' ' + unit + '</text>' +
+        '<text x="' + (W - padR - 150) + '" y="' + (padT + 64) + '">' + tr("hist.max") + '  ' + fmt(st.max, decimals) + ' ' + unit + '</text></g>';
       s += '<text x="' + (padL + plotW / 2) + '" y="' + (H - 8) + '" font-size="12" text-anchor="middle">' + xLabel + ' (' + unit + ')</text>';
       s += '<text x="' + padL + '" y="' + (H - 26) + '" font-size="10" fill="#5b655b">' + capText + '</text>';
       s += '</svg>';
@@ -1187,15 +1669,15 @@ Units: mm, m, kg, kg/m3. Densities are basic densities
     function renderHistogram() {
       const sel = LAST.perBoard.filter((pb, i) => LAST.sel[i]).map(pb => pb.tag).join(", ");
       const vals = selectedValues();
-      drawHistogram("chart", vals, "Moisture content distribution", "%", 0,
-        "Boards: " + sel + " · " + vals.length + " values from " + LAST.fracs.length + " runs");
+      drawHistogram("chart", vals, tr("hist.mcLabel"), "%", 0,
+        tr("hist.caption", { sel: sel, vals: vals.length, runs: LAST.fracs.length }));
     }
 
     function renderRhoHistogram() {
       const sel = LAST.perBoard.filter((pb, i) => LAST.sel[i]).map(pb => pb.tag).join(", ");
       const vals = selectedRhoValues();
-      drawHistogram("chartRho", vals, "Oven-dry density distribution (OD volume)", "kg/m³", 0,
-        "Boards: " + sel + " · " + vals.length + " values from " + LAST.fracs.length + " runs");
+      drawHistogram("chartRho", vals, tr("hist.rhoLabel"), "kg/m³", 0,
+        tr("hist.caption", { sel: sel, vals: vals.length, runs: LAST.fracs.length }));
     }
 
     function exportCsv() {
